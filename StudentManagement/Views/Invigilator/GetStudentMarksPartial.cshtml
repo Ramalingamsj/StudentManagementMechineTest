@@ -1,0 +1,41 @@
+﻿@model IEnumerable<StudentManagement.ViewModels.StudentMarksViewModel>
+
+<form id="updateMarksForm">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Mark</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.SubjectName
+                        <input type="hidden" name="StudentId" value="@item.StudentId" />
+                        <input type="hidden" name="SubjectName" value="@item.SubjectName" />
+                    </td>
+                    <td>
+                        <input type="number"
+                               name="Mark"
+                               value="@item.Mark"
+                               class="form-control"
+                               min="1"
+                               max="100" />
+                    </td>
+                    <td>
+                        <button type="button"
+                                class="btn btn-success btn-sm updateBtn"
+                                data-studentid="@item.StudentId"
+                                data-subject="@item.SubjectName">
+                            Save
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</form>

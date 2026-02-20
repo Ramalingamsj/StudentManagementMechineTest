@@ -1,0 +1,23 @@
+ Student Record Management System
+====================================
+Step 1:
+Design Data base design for the project in Normalized form
+Create Respective Field and Table with Sql datatype
+
+Step 2:
+Create Stored Procedures for the Specific Action and test it First
+
+Step 3:
+Create ASP.NET Core MVC project 
+==> Set Connection Configuration
+==> Create class library to open the connection and Test the connection
+==> Create the project in layered Architecture MVC
+==> Include Repository Patten and Service Layer
+==> Register the Middleware in Progarm.cs
+==> Start the Project in this flow
+
+Requirements of This Project
+================================
+Login ==> Create Login page to Invigilator and Student Based on the Role Login in redirect to the Respective page
+Invigilator page ==> Can create, delete, modify, and display student records
+Student Page ==> Can view their own academic record

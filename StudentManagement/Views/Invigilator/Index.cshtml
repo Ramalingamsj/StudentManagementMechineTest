@@ -1,0 +1,189 @@
+﻿@model IEnumerable<StudentManagement.ViewModels.StudentListViewModel>
+
+
+@{
+
+    ViewData["Title"] = "Student List";
+}
+
+@{
+    Layout = "~/Views/Shared/_Student.cshtml";
+}
+<h2>Student List</h2>
+
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student Id</th>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <td>Gender</td>
+            <td>DateOfBirth</td>
+            <td>Email</td>
+            <td>Phone</td>
+            <td>Address</td>
+            <th>Actions</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentId</td>
+                <td>@item.RollNumber</td>
+                <td>@item.Name</td>
+                <td>@item.Gender</td>
+                <td>@item.DateOfBirth</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+
+
+                <td>
+                    <button class="btn btn-warning btn-sm editBtn"
+                            data-id="@item.StudentId">
+                        Edit
+                    </button>
+                   
+
+                    <button type="button"
+                            class="btn btn-primary btn-sm viewMarksBtn"
+                            data-id="@item.StudentId">
+                        View Marks
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="editContent">
+                    <p class="text-center">Loading...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal fade" id="marksModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Student Marks</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div id="marksContent">
+                    <p class="text-center">Loading...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // ================= VIEW MARKS =================
+            $(".viewMarksBtn").click(function () {
+
+                var studentId = $(this).data("id");
+
+                $("#marksContent").html("<p class='text-center'>Loading...</p>");
+
+                $.ajax({
+                    url: '@Url.Action("GetStudentMarksPartial", "Invigilator")',
+                    type: 'GET',
+                    data: { id: studentId },
+                    success: function (response) {
+
+                        $("#marksContent").html(response);
+
+                        var modal = new bootstrap.Modal(
+                            document.getElementById('marksModal')
+                        );
+                        modal.show();
+                    },
+                    error: function () {
+                        $("#marksContent").html(
+                            "<p class='text-danger text-center'>Error loading marks.</p>"
+                        );
+                    }
+                });
+            });
+
+                    // ================= OPEN EDIT MODAL =================
+        $(document).on("click", ".editBtn", function () {
+
+            var studentId = $(this).data("id");
+
+            $("#editContent").html("<p class='text-center'>Loading...</p>");
+
+            $.ajax({
+                url: '@Url.Action("EditPartial", "Invigilator")',
+                type: 'GET',
+                data: { id: studentId },
+                success: function (response) {
+
+                    $("#editContent").html(response);
+
+                    var modal = new bootstrap.Modal(
+                        document.getElementById('editModal')
+                    );
+                    modal.show();
+                },
+                error: function () {
+                    $("#editContent").html(
+                        "<p class='text-danger text-center'>Error loading form.</p>"
+                    );
+                }
+            });
+        });
+       
+            // ================= UPDATE MARK =================
+            $(document).on("click", ".updateBtn", function () {
+
+                var row = $(this).closest("tr");
+
+                var studentId = $(this).data("studentid");
+                var subjectName = $(this).data("subject");
+                var mark = row.find("input[name='Mark']").val();
+
+                $.ajax({
+                    url: '@Url.Action("UpdateStudentMark", "Invigilator")',
+                    type: 'POST',
+                    data: {
+                        studentId: studentId,
+                        subjectName: subjectName,
+                        mark: mark
+                    },
+                    success: function () {
+                        alert("Mark Updated Successfully");
+                    },
+                    error: function () {
+                        alert("Error updating mark");
+                    }
+                });
+            });
+
+        });
+    </script>
+}

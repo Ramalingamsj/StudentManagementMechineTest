@@ -1,0 +1,22 @@
+﻿@model IEnumerable<StudentManagement.ViewModels.StudentMarksViewModel>
+
+<h3>My Marks</h3>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SubjectName</td>
+                <td>@item.Mark</td>
+            </tr>
+        }
+    </tbody>
+</table>

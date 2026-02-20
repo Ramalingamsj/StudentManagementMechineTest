@@ -1,0 +1,77 @@
+﻿@model StudentManagement.ViewModels.StudentListViewModel
+
+<form id="editForm">
+
+    <input type="hidden" asp-for="StudentId" />
+
+    <!-- GENDER -->
+    <div class="mb-2">
+        <label>Gender</label>
+        <select name="Gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option value="Male" selected="@(Model.Gender == "Male")">Male</option>
+            <option value="Female" selected="@(Model.Gender == "Female")">Female</option>
+            <option value="Other" selected="@(Model.Gender == "Other")">Other</option>
+        </select>
+    </div>
+
+    <!-- DOB ADDED -->
+    <div class="mb-2">
+        <label>Date Of Birth</label>
+        <input type="date"
+               name="DateOfBirth"
+               class="form-control"
+               value="@(Model.DateOfBirth.ToString("yyyy-MM-dd"))" />
+    </div>
+
+    <!-- NAME -->
+    <div class="mb-2">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <!-- EMAIL -->
+    <div class="mb-2">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <!-- PHONE -->
+    <div class="mb-2">
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="mb-2">
+        <label>Address</label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+
+    <button type="button" class="btn btn-success" id="saveEditBtn">
+        Update
+    </button>
+
+</form>
+
+<script>
+    $(document).on("click", "#saveEditBtn", function () {
+
+        var formData = $("#editForm").serialize();
+
+        $.ajax({
+            url: '@Url.Action("UpdateStudent", "Invigilator")',
+            type: 'POST',
+            data: formData,
+            success: function () {
+                alert("Student Updated Successfully");
+                location.reload();
+            },
+            error: function (err) {
+                console.log(err.responseText);
+                alert("Error updating student");
+            }
+        });
+
+    });
+</script>
